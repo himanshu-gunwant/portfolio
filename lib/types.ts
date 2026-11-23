@@ -39,6 +39,7 @@ export interface ProjectDetail {
   status: string;
   role: string;
   timeline: string;
+  noindex?: boolean;
   whatItDoes: string[];
   whyIBuiltIt: {
     summary: string;
@@ -98,6 +99,8 @@ export interface PostFrontmatter {
   title: string;
   date: string;
   description: string;
+  noindex?: boolean;
+  draft?: boolean;
 }
 
 export interface Post extends PostFrontmatter {

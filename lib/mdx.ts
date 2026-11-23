@@ -35,6 +35,8 @@ export function getPostBySlug(slug: string): Post | null {
       title: frontmatter.title ?? "Untitled",
       date: frontmatter.date ?? "",
       description: frontmatter.description ?? "",
+      noindex: frontmatter.noindex,
+      draft: frontmatter.draft,
       content,
     };
   } catch (err) {

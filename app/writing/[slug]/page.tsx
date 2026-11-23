@@ -26,12 +26,23 @@ export async function generateMetadata({
   if (!post) {
     return {
       title: "Post Not Found",
+      robots: {
+        index: false,
+        follow: false,
+        nocache: true,
+        googleBot: {
+          index: false,
+          follow: false,
+          noimageindex: true,
+        },
+      },
     };
   }
 
   const siteUrl = siteConfig.url.replace(/\/$/, "");
   const postUrl = `${siteUrl}/writing/${slug}`;
   const isoDate = parsePostDate(post.date).toISOString();
+  const isNoIndex = post.noindex || post.draft;
 
   return {
     title: post.title,
@@ -39,6 +50,18 @@ export async function generateMetadata({
     alternates: {
       canonical: `/writing/${slug}`,
     },
+    ...(isNoIndex && {
+      robots: {
+        index: false,
+        follow: false,
+        nocache: true,
+        googleBot: {
+          index: false,
+          follow: false,
+          noimageindex: true,
+        },
+      },
+    }),
     openGraph: {
       title: `${post.title} — ${siteConfig.name}`,
       description: post.description,

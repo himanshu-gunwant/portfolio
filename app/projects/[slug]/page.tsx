@@ -26,6 +26,16 @@ export async function generateMetadata({
   if (!project) {
     return {
       title: "Project Not Found",
+      robots: {
+        index: false,
+        follow: false,
+        nocache: true,
+        googleBot: {
+          index: false,
+          follow: false,
+          noimageindex: true,
+        },
+      },
     };
   }
 
@@ -38,6 +48,18 @@ export async function generateMetadata({
     alternates: {
       canonical: `/projects/${slug}`,
     },
+    ...(project.noindex && {
+      robots: {
+        index: false,
+        follow: false,
+        nocache: true,
+        googleBot: {
+          index: false,
+          follow: false,
+          noimageindex: true,
+        },
+      },
+    }),
     openGraph: {
       title: `${project.name} — ${project.tagline}`,
       description: project.description,

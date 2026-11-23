@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { siteConfig } from "@/data/site";
 import { getAllPosts, parsePostDate } from "@/lib/mdx";
+import { projectsData } from "@/data/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();
@@ -9,27 +10,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Use the most recent post's date or current date for the homepage
   const latestDate = posts.length > 0 ? parsePostDate(posts[0].date) : new Date();
 
-  const postUrls: MetadataRoute.Sitemap = posts.map((post) => ({
-    url: `${siteUrl}/writing/${post.slug}`,
-    lastModified: parsePostDate(post.date),
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
+  const postUrls: MetadataRoute.Sitemap = posts
+    .filter((post) => !post.noindex && !post.draft)
+    .map((post) => ({
+      url: `${siteUrl}/writing/${post.slug}`,
+      lastModified: parsePostDate(post.date),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    }));
 
-  const projectUrls: MetadataRoute.Sitemap = [
-    {
-      url: `${siteUrl}/projects/relay-x`,
+  const projectUrls: MetadataRoute.Sitemap = projectsData
+    .filter((project) => !project.noindex)
+    .map((project) => ({
+      url: `${siteUrl}/projects/${project.slug}`,
       lastModified: latestDate,
       changeFrequency: "monthly",
       priority: 0.9,
-    },
-    {
-      url: `${siteUrl}/projects/paste`,
-      lastModified: latestDate,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-  ];
+    }));
 
   return [
     {
