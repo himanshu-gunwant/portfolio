@@ -10,7 +10,7 @@ export function Footer() {
       <p>
         © {currentYear} {siteConfig.name}
       </p>
-      <div className="flex items-center gap-4 text-xs">
+      <div className="flex flex-wrap items-center gap-4 text-xs">
         <a
           href="/feed.xml"
           className="hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/30 rounded"
@@ -28,6 +28,14 @@ export function Footer() {
           className="hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/30 rounded"
         >
           llms.txt
+        </a>
+        <a
+          href={siteConfig.desktopUrl || "https://desktop.himanshugunwant.com"}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/30 rounded"
+        >
+          Desktop
         </a>
         <a
           href={siteConfig.linksUrl || "https://links.himanshugunwant.com"}

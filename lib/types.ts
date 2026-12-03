@@ -90,6 +90,7 @@ export interface SiteConfig {
   avatar: string;
   email: string;
   linksUrl?: string;
+  desktopUrl?: string;
   socials: SocialLink[];
   about: string[];
   projects: Project[];

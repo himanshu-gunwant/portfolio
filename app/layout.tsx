@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { siteConfig } from "@/data/site";
+import { defaultOgImage, siteConfig } from "@/data/site";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import "./globals.css";
@@ -75,22 +75,14 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     locale: "en_US",
     type: "profile",
-    images: [
-      {
-        url: `${siteConfig.url.replace(/\/$/, "")}/profile.jpg`,
-        width: 1254,
-        height: 1254,
-        alt: siteConfig.name,
-        type: "image/jpeg",
-      },
-    ],
+    images: [defaultOgImage],
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.title,
     description: siteConfig.description,
     creator: "@himanshugg_",
-    images: [`${siteConfig.url.replace(/\/$/, "")}/profile.jpg`],
+    images: [defaultOgImage.url],
   },
   icons: {
     icon: [

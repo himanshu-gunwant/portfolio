@@ -9,6 +9,7 @@ export const siteConfig: SiteConfig = {
   avatar: "/profile.jpg",
   email: process.env.NEXT_PUBLIC_EMAIL || "hello@himanshugunwant.com",
   linksUrl: process.env.NEXT_PUBLIC_LINKS_URL || "https://links.himanshugunwant.com",
+  desktopUrl: process.env.NEXT_PUBLIC_DESKTOP_URL || "https://desktop.himanshugunwant.com",
   socials: [
     {
       label: "X (formerly Twitter)",
@@ -61,4 +62,14 @@ export const siteConfig: SiteConfig = {
       isExternal: false,
     },
   ],
+};
+
+export const siteUrl = siteConfig.url.replace(/\/$/, "");
+
+export const defaultOgImage = {
+  url: `${siteUrl}/opengraph.jpg`,
+  width: 1825,
+  height: 895,
+  alt: siteConfig.name,
+  type: "image/jpeg",
 };

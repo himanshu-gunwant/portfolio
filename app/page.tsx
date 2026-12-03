@@ -4,7 +4,7 @@ import { Section } from "@/components/Section";
 import { ProjectList } from "@/components/ProjectList";
 import { WritingList } from "@/components/WritingList";
 import { JsonLd } from "@/components/JsonLd";
-import { siteConfig } from "@/data/site";
+import { defaultOgImage, siteConfig } from "@/data/site";
 import { getAllPosts } from "@/lib/mdx";
 
 export const metadata: Metadata = {
@@ -16,19 +16,12 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Himanshu Gunwant",
-    images: [
-      {
-        url: `${siteConfig.url.replace(/\/$/, "")}/profile.jpg`,
-        width: 1254,
-        height: 1254,
-        alt: siteConfig.name,
-      },
-    ],
+    images: [defaultOgImage],
   },
   twitter: {
     card: "summary_large_image",
     title: "Himanshu Gunwant",
-    images: [`${siteConfig.url.replace(/\/$/, "")}/profile.jpg`],
+    images: [defaultOgImage.url],
   },
 };
 
@@ -36,6 +29,7 @@ export default function HomePage() {
   const posts = getAllPosts().slice(0, 3);
   const githubLink =
     siteConfig.socials.find((s) => s.icon === "github")?.href || "https://github.com/himanshu-gunwant";
+  const desktopUrl = siteConfig.desktopUrl || "https://desktop.himanshugunwant.com";
   const siteUrl = siteConfig.url.replace(/\/$/, "");
 
   const personJsonLd = {
@@ -97,6 +91,18 @@ export default function HomePage() {
           {siteConfig.about.map((paragraph, idx) => (
             <p key={idx}>{paragraph}</p>
           ))}
+          <p>
+            You can also explore an interactive replica of my Linux desktop at{" "}
+            <a
+              href={desktopUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-medium text-foreground hover:text-white transition-colors underline underline-offset-4 decoration-white/25 hover:decoration-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/30 rounded"
+            >
+              {desktopUrl.replace(/^https?:\/\//, "")}
+              <span className="text-xs text-muted">↗</span>
+            </a>
+          </p>
         </div>
       </Section>
 

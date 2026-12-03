@@ -2,9 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { ProjectList } from "@/components/ProjectList";
 import { JsonLd } from "@/components/JsonLd";
-import { siteConfig } from "@/data/site";
-
-const siteUrl = siteConfig.url.replace(/\/$/, "");
+import { defaultOgImage, siteConfig, siteUrl } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -17,11 +15,13 @@ export const metadata: Metadata = {
     description: "Production software, developer companions, and distributed systems built by Himanshu Gunwant.",
     url: `${siteUrl}/projects`,
     type: "website",
+    images: [defaultOgImage],
   },
   twitter: {
     card: "summary_large_image",
     title: `Projects — ${siteConfig.name}`,
     description: "Production software, developer companions, and distributed systems built by Himanshu Gunwant.",
+    images: [defaultOgImage.url],
   },
 };
 

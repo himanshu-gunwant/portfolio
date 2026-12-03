@@ -2,10 +2,8 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { WritingList } from "@/components/WritingList";
 import { JsonLd } from "@/components/JsonLd";
-import { siteConfig } from "@/data/site";
+import { defaultOgImage, siteConfig, siteUrl } from "@/data/site";
 import { getAllPosts, parsePostDate } from "@/lib/mdx";
-
-const siteUrl = siteConfig.url.replace(/\/$/, "");
 
 export const metadata: Metadata = {
   title: "Writing",
@@ -18,11 +16,13 @@ export const metadata: Metadata = {
     description: "Thoughts on software craft, architecture, and quiet computing.",
     url: `${siteUrl}/writing`,
     type: "website",
+    images: [defaultOgImage],
   },
   twitter: {
     card: "summary_large_image",
     title: `Writing — ${siteConfig.name}`,
     description: "Thoughts on software craft, architecture, and quiet computing.",
+    images: [defaultOgImage.url],
   },
 };
 
