@@ -49,18 +49,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.8,
     },
-    {
-      url: `${siteUrl}/llms.txt`,
-      lastModified: latestDate,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${siteUrl}/feed.xml`,
-      lastModified: latestDate,
-      changeFrequency: "weekly",
-      priority: 0.5,
-    },
     ...postUrls,
   ];
 }

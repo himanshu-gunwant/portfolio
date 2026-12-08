@@ -17,6 +17,50 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async headers() {
+    const noindexHeaders = [
+      {
+        key: "X-Robots-Tag",
+        value: "noindex, nofollow",
+      },
+    ];
+
+    return [
+      {
+        source: "/llms.txt",
+        headers: noindexHeaders,
+      },
+      {
+        source: "/llms-full.txt",
+        headers: noindexHeaders,
+      },
+      {
+        source: "/feed.xml",
+        headers: noindexHeaders,
+      },
+      {
+        source: "/engineer.json",
+        headers: noindexHeaders,
+      },
+      {
+        source: "/manifest.webmanifest",
+        headers: noindexHeaders,
+      },
+      {
+        source: "/.well-known/:path*",
+        headers: noindexHeaders,
+      },
+      {
+        source: "/sitemap.xml",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, follow",
+          },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;
